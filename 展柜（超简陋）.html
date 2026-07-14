@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>展柜</title>
+    <!-- 这个玩意适合嵌入你的博客里，所以我写了body的margin0-->
+
+    <style>
+
+        body {
+            margin: 0;
+        }
+
+        .all{
+            overflow: auto;
+            height: 600px; 
+            width: 600px;
+            background-color:#ccf0aa ;            
+            margin: 0.2rem;
+            border: rgb(244, 211, 151) 3px solid;
+            border-radius: 8px 0 0 8px;
+        }
+
+        .welcome p{
+            padding: 10px;
+            font-size: 15px;
+            margin: 0;
+            line-height: 20px;
+            display: flex;
+            justify-content: center;
+            color: #5a3b1c
+        }
+
+        #resetBtn {
+            margin: 10px 10px 0px 500px;
+            padding: 5px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        #resetBtn:hover {
+            background: #2980b9;
+        }
+         
+        .shelf-container {
+            position: relative;
+        }
+
+        .shelf {
+            width: 100%;
+            height: 35px;
+            background-color: #d89a58; 
+            border-radius: 2px;
+            box-shadow: 
+                0 10px 15px -3px rgba(0, 0, 0, 0.1),
+                0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            position: absolute;
+        }
+
+        .shelf::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 0;
+            right: 0;
+            height: 15px;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 2px 2px 0 0;
+        }
+
+        .shelf::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(139, 90, 43, 0.1) 50%,
+                transparent 100%
+            );
+            background-size: 100px 100%;
+            border-radius: 2px;
+        }
+
+        #top-shelf {
+            top: 120px;
+        }
+
+        #bottom-shelf {
+            top: 300px;
+        }
+
+        .draggable {
+            position: absolute;
+            cursor: grab;
+            transition: transform 0.15s, box-shadow 0.15s;
+            user-select: none;
+        }
+
+        .draggable:hover {
+            transform: scale(1.05);
+        }
+        
+        .draggable:active {
+            cursor: grabbing;
+        }
+        /* 展品 */
+        #gel1{
+            top: 165px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+        }
+
+        #gel2 {
+            top: 10px;
+            left: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+        }
+
+        #plx {
+            top: 180px;
+            left: 450px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+        }
+
+        #azone {
+            top: 10px;
+            left: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="all">
+        <div class="welcome">
+            <p>~欢迎你来到我的展柜~</p>
+            <img src="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEXKkdqVbhkYm8dn50CddGqf_ApDr4thwACiSUAAkvwsVak4rw5Iw_i-D0E.gif" style="padding-top: 3px; display: block; margin: 0 auto;">
+        </div>
+
+        <button id="resetBtn">放回原位</button>
+
+        <div class="shelf-container">
+            <div class="shelf" id="top-shelf"></div>
+            <div class="shelf" id="bottom-shelf"></div>
+
+            <!-- 展品照片 -->
+            <div class="draggable" id="gel1">
+                <img src="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEXKfNqVbNI8v4MQDig8VltIJMGvgEL2QACHCUAAkvwsVbmwCKmi_LD3z0E.png" style="height: 150px;"/>
+            </div>
+
+            <div class="draggable" id="gel2">
+                <img src="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEXKj5qVba3vq5rlrntkAuRxl1AcBEifQACciUAAkvwsVZZj-q0vWqpyj0E.png" style="height: 130px;" />
+            </div>
+
+            <div class="draggable" id="plx">
+                <img src="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEXKkxqVbj2bPWkbZfB-RmiKU52D0Q5zgAClCUAAkvwsVaqfZLveNzYAz0E.png" style="height: 130px;" />
+            </div>
+
+            <div class="draggable" id="azone">
+                <img src="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEXKlhqVbszkX2OQWgMEVHIHf69Al5gZQACpSUAAkvwsVa6Fjca9jRdyT0E.png" style="height: 130px;" />
+            </div>
+
+            
+        </div>
+    </div>
+
+    <script>
+        const draggables = document.querySelectorAll('.draggable');
+        const resetBtn = document.getElementById('resetBtn');
+
+        const initialPositions = {};
+        draggables.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            const parentRect = el.parentElement.getBoundingClientRect();
+            initialPositions[el.id] = {
+                top: parseInt(el.style.top) || el.offsetTop,
+                left: parseInt(el.style.left) || el.offsetLeft
+            };
+        });
+
+        let activeElement = null;
+        let offsetX, offsetY;
+
+        draggables.forEach(el => {
+            el.addEventListener('mousedown', (e) => {
+                activeElement = el;
+                const rect = el.getBoundingClientRect();
+                offsetX = e.clientX - rect.left;
+                offsetY = e.clientY - rect.top;
+                el.style.zIndex = 1000;
+            });
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!activeElement) return;
+            const parentRect = activeElement.parentElement.getBoundingClientRect();
+            const newLeft = e.clientX - parentRect.left - offsetX;
+            const newTop = e.clientY - parentRect.top - offsetY;
+            activeElement.style.left = `${newLeft}px`;
+            activeElement.style.top = `${newTop}px`;
+        });
+
+        document.addEventListener('mouseup', () => {
+            if (activeElement) {
+                activeElement.style.zIndex = '';
+                activeElement = null;
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            draggables.forEach(el => {
+                el.style.transition = 'top 0.3s, left 0.3s';
+                el.style.top = `${initialPositions[el.id].top}px`;
+                el.style.left = `${initialPositions[el.id].left}px`;
+                setTimeout(() => {
+                    el.style.transition = 'transform 0.15s, box-shadow 0.15s';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>

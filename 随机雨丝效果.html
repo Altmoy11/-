@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>随机雨丝效果</title>
+    <!-- 
+        调整z-index可以实现覆盖在网页内容上方的效果
+        如果直接用下方的代码，可以实现背景每次刷新都有随机雨丝
+    -->
+    <style>
+
+        body {
+            background-color: #ffffff;
+            margin: 0;
+        }
+
+        .rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .rain {
+            position: absolute;
+            width: 2px;
+            height: 80px;
+            background: linear-gradient(to bottom, rgba(173, 216, 230, 0), rgba(173, 216, 230, 0.6));
+            transform: rotate(20deg);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="rain-container" id="rainContainer"></div>
+
+    <script>
+        const rainContainer = document.getElementById('rainContainer');
+        const rainCount = 20;
+        for (let i = 0; i < rainCount; i++) {
+            const rain = document.createElement('div');
+            rain.classList.add('rain');
+            rain.style.left = `${Math.random() * 100}%`;
+            rain.style.top = `${Math.random() * 100}%`;
+            rain.style.opacity = Math.random() * 0.6 + 0.2;
+            rainContainer.appendChild(rain);
+        }
+    </script>
+</body>
+</html>
